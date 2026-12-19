@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-01T13:30:00Z",
+  "extensions": [
+    {
+      "id": "proton-vpn",
+      "name": "Proton VPN",
+      "publisher": "Proton AG",
+      "version": "1.3.11",
+      "manifestVersion": 3,
+      "category": "privacy",
+      "description": "Integración de Proton VPN para Zhaitos. La ficha queda visible, pero la instalación se habilitará únicamente al publicar una distribución Chromium compilada y verificada.",
+      "packageUrl": "",
+      "sha256": "",
+      "size": 0,
+      "minimumZhaitosVersion": "134.0.0",
+      "verified": false,
+      "compatibility": "pendiente",
+      "permissions": [
+        "proxy",
+        "privacy",
+        "storage",
+        "tabs",
+        "webRequest",
+        "webRequestAuthProvider",
+        "scripting"
+      ],
+      "hostPermissions": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "homepage": "https://protonvpn.com/",
+      "source": "https://github.com/ProtonVPN/",
+      "license": "Revisar antes de redistribuir"
+    }
+  ]
+}

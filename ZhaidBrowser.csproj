@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ZhaidBrowser</AssemblyName>
+    <RootNamespace>ZhaidBrowser</RootNamespace>
+    <Product>Zhaitos Browser</Product>
+    <Version>147.0.0</Version>
+    <FileVersion>147.0.0.0</FileVersion>
+    <AssemblyVersion>147.0.0.0</AssemblyVersion>
+    <InformationalVersion>147.0.0</InformationalVersion>
+    <ApplicationIcon>Assets\zhaid.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CA1416;CS0618;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8622;CS8625;CS4014;CS1998;MSB3277;WFO1000</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.10" />
+  </ItemGroup>
+
+  <!-- Fase 2: nucleo Rust opcional. Solo se incluye si build_rust_core.ps1 genero la DLL. -->
+  <ItemGroup Condition="Exists('native\zhaitos_core.dll')">
+    <None Include="native\zhaitos_core.dll" Link="zhaitos_core.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\zhaid.ico" LogicalName="zhaid.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Library\app\**" />
+    <Content Include="Library\app\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="ManagedExtensions\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Addons\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+</Project>
