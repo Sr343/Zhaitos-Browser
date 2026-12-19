@@ -1,0 +1,43 @@
+# Zhaitos Browser - compila zhaitos_core.dll en Windows y la sube (con su .sha256) a una release.
+# Uso: pestaña Actions > "Publicar DLL Rust" > Run workflow > escribe la etiqueta (p. ej. V147).
+name: Publicar DLL Rust
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Etiqueta de la release donde subir la DLL (ej. V147)'
+        required: true
+        default: 'V147'
+permissions:
+  contents: write
+jobs:
+  dll:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Pruebas Rust
+        working-directory: rust/zhaitos_core
+        run: cargo test --release
+      - name: Compilar DLL
+        working-directory: rust/zhaitos_core
+        run: cargo build --release --target x86_64-pc-windows-msvc
+      - name: Preparar DLL y SHA-256
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item rust/zhaitos_core/target/x86_64-pc-windows-msvc/release/zhaitos_core.dll out/
+          $h = (Get-FileHash out/zhaitos_core.dll -Algorithm SHA256).Hash.ToLower()
+          [IO.File]::WriteAllText("$PWD/out/zhaitos_core.dll.sha256", $h)
+          Write-Host "SHA-256: $h"
+      - name: Subir a la release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ inputs.tag }}" out/zhaitos_core.dll out/zhaitos_core.dll.sha256 --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zhaitos_core
+          path: out/
