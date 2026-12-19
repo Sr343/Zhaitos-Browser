@@ -1,4 +1,38 @@
-window.ZHAITOS_CONFIG = Object.freeze({
-  supabaseUrl: 'PEGAR_URL_DEL_PROYECTO',
-  publishableKey: 'PEGAR_CLAVE_PUBLICA'
-});
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://esm.sh; connect-src https:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Recuperar contraseña | Zhaitos Browser</title>
+  <link rel="icon" href="zhaid.jpg" type="image/jpeg">
+  <style>
+    :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#f6edf3;background:#0d0b10}
+    *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 0,#312331,#0d0b10 65%)}
+    main{width:min(100%,440px);padding:32px;border:1px solid #493847;border-radius:24px;background:#171219;box-shadow:0 20px 60px #0007}
+    .brand{text-align:center}.brand img{width:92px;height:92px;border-radius:23px;object-fit:cover}.brand h1{font-size:1.55rem;margin:16px 0 5px}.brand p{color:#c7b8c4;margin:0 0 28px}
+    label{display:block;font-weight:650;font-size:.91rem;margin:17px 0 7px}input{display:block;width:100%;padding:13px 14px;border:1px solid #6b5667;border-radius:10px;background:#241d27;color:white;font:inherit}input:focus{outline:2px solid #e4cbdc;outline-offset:2px}
+    button{width:100%;margin-top:24px;padding:14px;border:0;border-radius:12px;background:#dfcbd8;color:#241423;font-weight:750;font-size:1rem;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+    #message{margin:18px 0 0;padding:13px;border-radius:10px;background:#30232c;color:#f6d8e8;line-height:1.45}#message.ok{background:#19362b;color:#c4f3d9}#message.error{background:#4b2228;color:#ffd6d6}
+    [hidden]{display:none!important}.small{font-size:.82rem;color:#c2b0bf;line-height:1.5;margin:22px 0 0;text-align:center}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="zhaid.jpg" alt="Icono oficial de Zhaitos Browser"><h1>Zhaitos Browser</h1><p>Recuperación segura de contraseña</p></div>
+  <div id="message" role="status" aria-live="polite">Comprobando tu enlace de recuperación…</div>
+  <form id="form" hidden novalidate>
+    <label for="pass">Contraseña nueva</label>
+    <input id="pass" type="password" minlength="8" maxlength="256" autocomplete="new-password" required>
+    <label for="confirm">Confirmar contraseña</label>
+    <input id="confirm" type="password" minlength="8" maxlength="256" autocomplete="new-password" required>
+    <button id="submit" type="submit">Cambiar contraseña</button>
+  </form>
+  <p class="small">Esta página solo cambia la contraseña de tu cuenta. Nunca compartas enlaces de recuperación ni códigos. Si el enlace caducó, solicita otro desde Zhaitos Browser.</p>
+</main>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
