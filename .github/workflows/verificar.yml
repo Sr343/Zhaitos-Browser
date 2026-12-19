@@ -1,0 +1,45 @@
+# Zhaitos Browser - Fase 13: compila y prueba Rust + C# en Windows en cada push (gratis en GitHub).
+name: Verificar Zhaitos
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+          components: clippy
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Rust - pruebas
+        working-directory: rust/zhaitos_core
+        run: cargo test --release
+      - name: Rust - clippy (avisos, no bloquea)
+        working-directory: rust/zhaitos_core
+        continue-on-error: true
+        run: cargo clippy --release --all-targets
+      - name: Rust - DLL
+        working-directory: rust/zhaitos_core
+        run: cargo build --release --target x86_64-pc-windows-msvc
+      - name: Rust - benchmark sintetico
+        working-directory: rust/zhaitos_core
+        run: cargo run --release --example bench
+      - name: Copiar DLL
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force native | Out-Null
+          Copy-Item rust/zhaitos_core/target/x86_64-pc-windows-msvc/release/zhaitos_core.dll native/
+      - name: C# - compilar
+        run: dotnet build ZhaidBrowser.csproj -c Release
+      - name: C# - comprobar exports de la DLL
+        shell: pwsh
+        run: ./verificar_zhaitos.ps1 -SoloExports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZhaidBrowser-Release
+          path: bin/Release/**/win-x64/
