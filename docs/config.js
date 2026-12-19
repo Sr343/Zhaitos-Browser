@@ -2,5 +2,5 @@
 // Solo clave publishable (sb_publishable_...) o anon pública. NUNCA service_role / secret.
 window.ZHAITOS_CONFIG = Object.freeze({
   supabaseUrl: 'https://aycjwfuptnvsatkxhndk.supabase.co',
-  publishableKey: 'https://aycjwfuptnvsatkxhndk.supabase.co/rest/v1/'
+  publishableKey: 'sb_publishable_g9kcczoOgbED_bJ59BT2RA_TH5Omuhx'
 });
